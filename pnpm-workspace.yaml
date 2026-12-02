@@ -1,4 +1,5 @@
-overrides: # Comentado para el futuro
+overrides:
+  "ws": 8.23.1
 minimumReleaseAge: 1440 # 24 horas
 packages:
   - .
