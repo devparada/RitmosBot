@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
  */
 export async function loadCommands(client: ExtendedClient) {
     const commandsPath = path.join(__dirname, "..", "commands");
-    const commandsFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".js"));
+    const commandsFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith(".mjs"));
 
     for (const file of commandsFiles) {
         const filePath = path.join(commandsPath, file);
