@@ -51,10 +51,23 @@ services:
         limits:
           memory: 512M
 
+  yt-cipher:
+    image: ghcr.io/kikkia/yt-cipher:master
+    container_name: yt-cipher
+    restart: unless-stopped
+    environment:
+      API_TOKEN: ${YT_CIPHER_TOKEN:?YT_CIPHER_TOKEN must be set in .env}
+      OVERRIDE_PLAYER_VARIANT: IAS
+    networks:
+      - ritmosnet
+
   lavalink:
     image: ghcr.io/lavalink-devs/lavalink:latest
     container_name: lavalink
     restart: unless-stopped
+    depends_on:
+      yt-cipher:
+        condition: service_started
     env_file:
       - .env
     ports:

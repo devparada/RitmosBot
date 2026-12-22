@@ -26,13 +26,14 @@ lavalink:
       volume: true
       equalizer: true
   plugins:
-    # Uso de snapshot temporal
-    - dependency: "dev.lavalink.youtube:youtube-plugin:2be8e542d3f6f178e048dca565892684c2e40177"
-      snapshot: true
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
 
 plugins:
   youtube:
     enabled: true
+    remoteCipher:
+      url: "http://yt-cipher:8001"
+      password: ${YT_CIPHER_TOKEN}
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
